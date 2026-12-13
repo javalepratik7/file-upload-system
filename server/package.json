@@ -1,0 +1,41 @@
+{
+  "name": "file-upload-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js | pino-pretty",
+    "start": "node src/index.js",
+    "worker": "node src/worker/index.js",
+    "worker:dev": "node --watch src/worker/index.js | pino-pretty",
+    "migrate": "node src/db/migrate.js",
+    "loadtest:naive": "node scripts/loadtest-naive.js",
+    "loadtest:presigned": "node scripts/loadtest-presigned.js",
+    "test": "node --test --test-concurrency=1 --test-force-exit --test-reporter=spec test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^6.7.14",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "file-type": "^21.3.4",
+    "ioredis": "^6.1.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.6",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2"
+  }
+}
